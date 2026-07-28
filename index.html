@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werner Mostert — CV</title>
+<meta name="description" content="Werner Mostert — economics and law graduate, business development and delivery professional, currently studying software engineering and AI.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --ink:      #101E1C;
+  --panel:    #172A27;
+  --bone:     #EFEBE2;
+  --sage:     #93A79C;
+  --protea:   #E76F91;
+  --gold:     #D9B877;
+  --line:     rgba(239,235,226,.14);
+
+  --display: "Fraunces", Georgia, serif;
+  --body:    "Public Sans", system-ui, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --rail:   11rem;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--bone);
+  font-family:var(--body);
+  font-weight:300;
+  font-size:clamp(1rem, .95rem + .2vw, 1.0625rem);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+:focus-visible{
+  outline:2px solid var(--protea);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.wrap{max-width:64rem;margin:0 auto;padding-inline:var(--gutter);}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  padding-block:clamp(4rem,12vh,8rem) clamp(3rem,8vh,5.5rem);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-30vh;left:50%;
+  width:min(70rem,140vw);height:70rem;
+  transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 50%, rgba(231,111,145,.13), transparent 62%);
+  pointer-events:none;
+}
+.hero > *{position:relative;}
+
+.hero__eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin:0 0 clamp(1.5rem,4vw,2.5rem);
+}
+.hero__eyebrow span{color:var(--bone);}
+
+.stack{
+  margin:0;
+  font-weight:400;
+  line-height:.95;
+  font-size:clamp(2.6rem, 9.5vw, 6.5rem);
+  display:flex;
+  flex-direction:column;
+  gap:.06em;
+}
+.reg{display:block;}
+.reg--econ{
+  font-family:var(--display);
+  color:var(--bone);
+  font-weight:500;
+}
+.reg--law{
+  font-family:var(--display);
+  font-style:italic;
+  font-weight:300;
+  color:var(--gold);
+  padding-left:.08em;
+}
+.reg--code{
+  font-family:var(--mono);
+  font-weight:400;
+  color:var(--protea);
+  font-size:.44em;
+  letter-spacing:-.02em;
+  padding-top:.5em;
+}
+.reg--code::before{content:"> ";opacity:.45;}
+
+.hero__lede{
+  max-width:34rem;
+  margin:clamp(2rem,5vw,3rem) 0 0;
+  font-size:1.125rem;
+  color:var(--bone);
+}
+.hero__actions{
+  display:flex;flex-wrap:wrap;gap:.75rem;
+  margin-top:2rem;
+}
+.btn{
+  font-family:var(--mono);
+  font-size:.78rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:.7rem 1.15rem;
+  border:1px solid var(--line);
+  border-radius:999px;
+  transition:background .25s ease, border-color .25s ease, color .25s ease;
+}
+.btn:hover{background:var(--panel);border-color:var(--sage);}
+.btn--lead{background:var(--protea);border-color:var(--protea);color:var(--ink);font-weight:500;}
+.btn--lead:hover{background:var(--bone);border-color:var(--bone);color:var(--ink);}
+
+/* ---------- section scaffold ---------- */
+.section{
+  display:grid;
+  grid-template-columns:var(--rail) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,3rem);
+  padding-block:clamp(3rem,8vh,5rem);
+  border-top:1px solid var(--line);
+}
+.section__label{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin:0;
+  align-self:start;
+  position:sticky;
+  top:2rem;
+}
+.section__body > :first-child{margin-top:0;}
+.section__body > :last-child{margin-bottom:0;}
+.section__body p{margin:0 0 1.35em;max-width:38rem;}
+
+/* ---------- skills ---------- */
+.cluster{margin-bottom:2.25rem;}
+.cluster:last-child{margin-bottom:0;}
+.cluster__name{
+  font-family:var(--display);
+  font-size:1.05rem;
+  font-weight:500;
+  margin:0 0 .85rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.cluster__name::before{
+  content:"";
+  width:1.75rem;height:2px;
+  background:var(--dot,var(--sage));
+  flex:none;
+}
+.cluster--a{--dot:var(--bone);}
+.cluster--b{--dot:var(--gold);}
+.cluster--c{--dot:var(--protea);}
+
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;}
+.tags li{
+  font-size:.9rem;
+  padding:.42rem .85rem;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:999px;
+}
+
+/* ---------- entries (experience / education) ---------- */
+.entry{
+  padding:1.35rem 0;
+  border-bottom:1px solid var(--line);
+}
+.entry:first-child{padding-top:0;}
+.entry:last-child{border-bottom:0;padding-bottom:0;}
+.entry__head{
+  display:flex;flex-wrap:wrap;align-items:baseline;
+  gap:.5rem 1rem;
+  margin-bottom:.4rem;
+}
+.entry__role{
+  font-family:var(--display);
+  font-size:1.3rem;
+  font-weight:500;
+  margin:0;
+  line-height:1.25;
+}
+.entry__meta{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sage);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:.2rem .6rem;
+}
+.entry__meta--now{color:var(--protea);border-color:rgba(231,111,145,.45);}
+.entry p{margin:0;color:var(--sage);max-width:38rem;}
+
+/* ---------- contact ---------- */
+.contact{
+  display:flex;flex-direction:column;gap:.9rem;
+  list-style:none;margin:0;padding:0;
+}
+.contact a{
+  font-family:var(--mono);
+  font-size:.95rem;
+  text-decoration:none;
+  border-bottom:1px solid var(--line);
+  padding-bottom:.35rem;
+  display:inline-flex;gap:.7rem;align-items:baseline;
+  width:fit-content;
+  transition:border-color .25s ease,color .25s ease;
+}
+.contact a:hover{border-color:var(--protea);color:var(--protea);}
+.contact .k{color:var(--sage);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;}
+
+/* ---------- footer ---------- */
+.foot{
+  border-top:1px solid var(--line);
+  padding-block:2.5rem 3.5rem;
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--sage);
+  display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between;
+}
+
+/* ---------- motion ---------- */
+.rise{opacity:0;transform:translateY(18px);}
+.is-in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);}
+.hero .rise{animation:rise .9s cubic-bezier(.22,.61,.36,1) forwards;opacity:0;}
+.hero .rise:nth-child(1){animation-delay:.05s;}
+.hero .rise:nth-child(2){animation-delay:.15s;}
+.hero .rise:nth-child(3){animation-delay:.45s;}
+.hero .rise:nth-child(4){animation-delay:.55s;}
+@keyframes rise{to{opacity:1;transform:none;}}
+
+/* ---------- responsive ---------- */
+@media (max-width:720px){
+  .section{grid-template-columns:1fr;gap:1rem;}
+  .section__label{position:static;}
+  .hero__lede{font-size:1.05rem;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+  .rise{opacity:1;transform:none;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="hero__eyebrow rise"><span>Werner Mostert</span> — Curriculum Vitae</p>
+
+    <h1 class="stack rise">
+      <span class="reg reg--econ">Economics</span>
+      <span class="reg reg--law">and Law</span>
+      <span class="reg reg--code">now building software</span>
+    </h1>
+
+    <p class="hero__lede rise">Three ways of looking at the same problem. I have spent my career between commercial teams and delivery teams — and I am now learning to build the systems I used to specify.</p>
+
+    <div class="hero__actions rise">
+      <a class="btn btn--lead" href="https://www.linkedin.com/in/wernermostert/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section rise" id="about">
+    <h2 class="section__label">About</h2>
+    <div class="section__body">
+      <p>I am Werner Mostert, a motivated and adaptable professional with a strong interest in technology, problem-solving, and continuous learning. I enjoy taking on new challenges and building practical solutions that improve efficiency and create value. My experience includes working with digital tools, software, and technical systems, while developing strong analytical, communication, and organisational skills.</p>
+      <p>I am passionate about innovation, personal growth, and finding creative ways to solve complex problems. I enjoy learning new technologies and expanding my knowledge through hands-on experience. I am motivated by opportunities to contribute to meaningful projects, collaborate with others, and continually improve both professionally and personally.</p>
+      <p>My goal is to build a successful career where I can combine my technical abilities with critical thinking and creativity to make a positive impact. I aspire to keep developing my skills, embrace new opportunities, and become a trusted professional who delivers high-quality work while continuously learning and growing.</p>
+    </div>
+  </section>
+
+  <section class="section rise" id="skills">
+    <h2 class="section__label">Skills</h2>
+    <div class="section__body">
+
+      <div class="cluster cluster--a">
+        <h3 class="cluster__name">Reasoning</h3>
+        <ul class="tags">
+          <li>Problem-solving and analytical thinking</li>
+          <li>Critical thinking</li>
+          <li>Research and information analysis</li>
+        </ul>
+      </div>
+
+      <div class="cluster cluster--b">
+        <h3 class="cluster__name">Delivery</h3>
+        <ul class="tags">
+          <li>Project coordination</li>
+          <li>Time management and organisation</li>
+          <li>Adaptability and willingness to learn</li>
+        </ul>
+      </div>
+
+      <div class="cluster cluster--c">
+        <h3 class="cluster__name">Working with people</h3>
+        <ul class="tags">
+          <li>Communication</li>
+          <li>Teamwork and collaboration</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section rise" id="experience">
+    <h2 class="section__label">Experience</h2>
+    <div class="section__body">
+
+      <article class="entry">
+        <div class="entry__head">
+          <h3 class="entry__role">Scrum Master</h3>
+          <span class="entry__meta">Delivery</span>
+        </div>
+        <p>Ran ceremonies, protected team focus, and kept work moving between stakeholders and engineers.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry__head">
+          <h3 class="entry__role">Presales Manager</h3>
+          <span class="entry__meta">Commercial + technical</span>
+        </div>
+        <p>Translated customer requirements into solutions engineering teams could actually scope and build.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry__head">
+          <h3 class="entry__role">Business Development</h3>
+          <span class="entry__meta">Startups &amp; corporates</span>
+        </div>
+        <p>Built pipeline and partnerships in both early-stage startups and established corporate environments.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section rise" id="education">
+    <h2 class="section__label">Education</h2>
+    <div class="section__body">
+
+      <article class="entry">
+        <div class="entry__head">
+          <h3 class="entry__role">Software Engineering &amp; AI</h3>
+          <span class="entry__meta entry__meta--now">In progress</span>
+        </div>
+        <p>Currently studying — moving from specifying software to building it.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry__head">
+          <h3 class="entry__role">Master of Laws</h3>
+          <span class="entry__meta">Postgraduate degree</span>
+        </div>
+        <p>Specialised legal study built on the LLB — deeper research, argument, and written analysis.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry__head">
+          <h3 class="entry__role">Bachelor of Laws</h3>
+          <span class="entry__meta">Degree</span>
+        </div>
+        <p>Structured reasoning, precise drafting, and reading complex material for what it actually says.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry__head">
+          <h3 class="entry__role">Economics</h3>
+          <span class="entry__meta">Degree</span>
+        </div>
+        <p>Incentives, trade-offs, and the numbers behind commercial decisions.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section rise" id="contact">
+    <h2 class="section__label">Contact</h2>
+    <div class="section__body">
+      <ul class="contact">
+        <li>
+          <a href="https://www.linkedin.com/in/wernermostert/" target="_blank" rel="noopener">
+            <span class="k">LinkedIn</span> linkedin.com/in/wernermostert
+          </a>
+        </li>
+        <li>
+          <a href="mailto:your.email@example.com">
+            <span class="k">Email</span> your.email@example.com
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <span>Werner Mostert</span>
+  <span>Built as a static site, hosted on GitHub Pages</span>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('main .rise');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+</script>
+
+</body>
+</html>
